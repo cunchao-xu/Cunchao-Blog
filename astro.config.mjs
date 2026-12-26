@@ -1,4 +1,5 @@
 import { setMaxListeners } from "node:events";
+import { rm } from "node:fs/promises";
 import cloudflare from "@astrojs/cloudflare";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
@@ -119,6 +120,18 @@ export default defineConfig({
 	},
 
 	integrations: [
+		{
+			name: "prune-sponsor-qr-codes",
+			hooks: {
+				"astro:build:done": async ({ dir }) => {
+					// Astro 会原样复制 public，关闭打赏时只移除产物中的模板收款码。
+					if (siteConfig.pages.sponsor) return;
+					for (const file of ["alipay.png", "wechat.png"]) {
+						await rm(new URL(`assets/images/sponsor/${file}`, dir), { force: true });
+					}
+				},
+			},
+		},
 		swup({
 			theme: false,
 			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
