@@ -1,0 +1,75 @@
+/* 站点配色和横幅。布局、主题切换和导航继续使用 Firefly。 */
+html[data-wallpaper-mode="banner"] body {
+  --banner-height-home: clamp(24rem, 36vw, 35rem);
+  --banner-height-non-home: clamp(19rem, 27vw, 25rem);
+}
+#wallpaper-wrapper .banner-home-text-overlay > div {
+  width: min(76rem, 86%) !important;
+  text-align: left !important;
+  padding-left: 3%;
+}
+#wallpaper-wrapper .banner-title {
+  color: #342260;
+  letter-spacing: .085em;
+  text-shadow: 0 3px 16px #fff9 !important;
+  font-size:clamp(2.6rem, 5vw, 4.5rem) !important;
+  line-height:1.32;
+}
+#wallpaper-wrapper .banner-title::before {
+  content: "CUNCHAO’S BLOG";
+  display: block;
+  letter-spacing: .28em;
+  font: 700 .77rem/1.6 system-ui, sans-serif;
+  color: #755aae;
+  margin-bottom: .75rem;
+}
+#wallpaper-wrapper .banner-subtitle {
+  color:#52426d;
+  font-weight:500;
+  text-shadow:0 1px 5px white !important;
+}
+#wallpaper-wrapper .banner-links { justify-content:flex-start; margin-top:1.45rem; }
+#wallpaper-wrapper .banner-link { background:#ffffffb8; color:#48326b !important; border:1px solid #fff9; box-shadow:0 4px 16px #4c288014; }
+#wallpaper-wrapper .banner-link:first-child {background:#6744c3; color:white !important; border-color:transparent; }
+body:not(.is-home) #banner-dim-container {background:#1b104261;}
+html.dark .is-home #banner-dim-container {background:linear-gradient(90deg,#181332ef,#29195070 55%,#281b4833);}
+html.dark #wallpaper-wrapper :is(.banner-title,.banner-subtitle) {color:white;text-shadow:none !important;}
+html.dark #wallpaper-wrapper .banner-title::before {color:#ebdfff;}
+@media (max-width: 760px) {
+  html[data-wallpaper-mode="banner"] body {--banner-height-home:22rem;}
+  #wallpaper-wrapper .banner-home-text-overlay { padding:0 !important; }
+  #wallpaper-wrapper .banner-home-text-overlay > div {width:90% !important;padding-left:0;}
+  #wallpaper-wrapper .banner-title {font-size:clamp(1.95rem,7.7vw,2.65rem) !important; margin:0 0 .45rem;}
+  #wallpaper-wrapper .banner-title::before {font-size:.61rem;letter-spacing:.18em;margin-bottom:.3rem;}
+  #wallpaper-wrapper .banner-subtitle {max-width:11em;font-size:.95rem !important;line-height:1.65 !important;text-wrap:balance;}
+  #wallpaper-wrapper .banner-links {gap:.4rem;margin-top:.85rem;}
+  #wallpaper-wrapper .banner-link {padding:0 .72rem;height:2.4rem;gap:.24rem;font-size:.83rem;}
+  #wallpaper-wrapper .banner-link svg {font-size:1rem;}
+  #wallpaper-wrapper #banner-images-container img {object-position:77% 36% !important;}
+  html:not(.dark) .is-home #banner-dim-container {background:linear-gradient(90deg,#faf5ffed,#f8f2ffab 42%,transparent 72%);}
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .is-home #wallpaper-wrapper .banner-links {display:none;}
+  .is-home #wallpaper-wrapper .banner-title::before {display:none;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #wallpaper-wrapper :is(.banner-title,.banner-links,.banner-subtitle) {animation:none;}
+}
+
+/* 单个软件铺满整行，增加第二个软件后恢复主题的网格和筛选。 */
+.card-grid:has(> .project-card:only-child) {grid-template-columns: minmax(0, 1fr);}
+.project-card a[href$=".zip"], #post-container a[href$=".zip"] {
+  color:#fff;
+  background:#6744c3;
+  font-weight:650;
+  padding:.62rem 1rem;
+  font-size:.92rem;
+}
+.project-card a[href$=".zip"]:hover, #post-container a[href$=".zip"]:hover {background:#5534b0;}
+html:not(.dark) :is(.spotlight .eyebrow,.journal a,.spotlight .actions a:not(.download)) {color:#6443b9;}
+html:not(.dark) .spotlight .eyebrow span {color:#625778;}
+@media(min-width:1000px) {
+  .card-grid > .project-card:only-child {display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;padding:1rem;}
+  .project-card:only-child .project-card-image {margin:0;aspect-ratio:1.28;}
+  .project-card:only-child .description {margin-bottom:1rem;-webkit-line-clamp:4;}
+}
