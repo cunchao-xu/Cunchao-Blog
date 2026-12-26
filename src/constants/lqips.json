@@ -34,5 +34,8 @@
   "public:assets/images/sponsor/wechat.png": "d5d5d5dad9d7dbd8cf",
   "public:assets/images/sponsor/alipay.png": "8ebbde91bedf93c0e0",
   "public:assets/images/ad/ad1.webp": "a1b8b68a8e918c8f93",
-  "src:content/projects/images/firefly.avif": "b5b0b3bcb6bbe0e0df"
+  "src:content/projects/images/firefly.avif": "b5b0b3bcb6bbe0e0df",
+  "src:assets/cunchao/PanelPreview.png": "e8e0f4e9ddf5f9f6fb",
+  "src:assets/cunchao/DragonIcon.png": "cebdddc8b5d5c0a8d0",
+  "src:assets/cunchao/Dragon.png": "f2e3fbdec7f0dac2e8"
 }

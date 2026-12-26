@@ -5,7 +5,7 @@ export const announcementConfig: AnnouncementConfig = {
 	title: "",
 
 	// 公告内容
-	content: "欢迎来到我的博客！这是一则示例公告。",
+	content: "微信静默登录助手已发布，使用前请先阅读说明。",
 
 	// 是否允许用户关闭公告
 	closable: true,
@@ -16,7 +16,7 @@ export const announcementConfig: AnnouncementConfig = {
 		// 链接文本
 		text: "了解更多",
 		// 链接 URL
-		url: "/about/",
+		url: "/projects/wechat-quiet-login/",
 		// 内部链接
 		external: false,
 	},

@@ -1,27 +1,19 @@
-# 关于我 / About Me
+# 你好，我是流星9284
 
-你好！我是 **夏叶** ，一个在数字世界中默默无闻的一片叶子。
+这里是「流星之境」。我会把自己在 Windows 上遇到的小麻烦、尝试过的解决办法，以及最后做出来的工具放在这里。
 
-## 🛠️ 关于本站
+## 从一次多余的点击开始
 
-这个网站使用 **Astro** 框架构建，采用了 [Firefly](https://github.com/CuteLeaf/Firefly) 模板，Firefly 是基于 [Fuwari](https://github.com/saicaca/fuwari) 的二次开发。
+电脑开机后，微信已经打开了，还停在「进入微信」。于是有了 [微信静默登录助手](/projects/wechat-quiet-login/)。它会先检查窗口，只有确认找到登录按钮才尝试点击。遇到扫码或手机确认，仍然需要你自己操作。
 
-**Firefly** 是一款基于 Astro 框架和 Fuwari 模板开发的清新美观且现代化个人博客主题模板，专为技术爱好者和内容创作者设计。该主题融合了现代 Web 技术栈，提供了丰富的功能模块和高度可定制的界面，让您能够轻松打造出专业且美观的个人博客网站。
+## 在这里可以找到
 
+- [软件作品](/projects/) · 下载程序，查看适用条件和使用步骤。
+- [开发笔记](/archive/) · 看看一个小工具从想法到实现的过程。
+- [友链与收藏](/friends/) · 逛逛建站时参考的博客和文档。
 
-**🖥️在线预览： [Firefly - Demo site](https://firefly.cuteleaf.cn/)**
+## 交流与反馈
 
-**📝Firefly使用文档： [https://docs-firefly.cuteleaf.cn](https://docs-firefly.cuteleaf.cn/)**
+可以在 [GitHub](https://github.com/cunchao-xu) 找到我的项目。遇到助手使用问题，请先看 [排查笔记](/posts/wechat-check/)。公开反馈前请遮住账号、头像、设备信息和私人路径。
 
-**⭐Firefly开源地址：[https://github.com/CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly)** 
-
-**⭐Fuwari开源地址：[https://github.com/saicaca/fuwari](https://github.com/saicaca/fuwari)**
-
-::github{repo="CuteLeaf/Firefly"}
-
-::github{repo="saicaca/fuwari"}
-
----
-
-*感谢你的来访！希望在这里能找到对你有用的内容！*
-
+本站使用 [Astro](https://astro.build/) 和 [Firefly](https://github.com/CuteLeaf/Firefly) 构建。项目代码及插图的使用范围分别以各自的许可为准。
