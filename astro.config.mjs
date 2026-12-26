@@ -36,6 +36,7 @@ import {
 	fontConfig,
 	fontsList,
 	mermaidConfig,
+	musicPlayerConfig,
 	plantumlConfig,
 	siteConfig,
 } from "./src/config";
@@ -122,13 +123,47 @@ export default defineConfig({
 
 	integrations: [
 		{
-			name: "prune-sponsor-qr-codes",
+			name: "prune-template-assets",
 			hooks: {
 				"astro:build:done": async ({ dir }) => {
-					// Astro 会原样复制 public，关闭打赏时只移除产物中的模板收款码。
-					if (siteConfig.pages.sponsor) return;
-					for (const file of ["alipay.png", "wechat.png"]) {
-						await rm(new URL(`assets/images/sponsor/${file}`, dir), { force: true });
+					// public 会原样复制到产物。仅排除已核实的模板文件，保留源素材。
+					const files = ["assets/images/ad/ad1.webp"];
+					if (!siteConfig.pages.sponsor) {
+						files.push(
+							"assets/images/sponsor/alipay.png",
+							"assets/images/sponsor/wechat.png",
+						);
+					}
+					if (!siteConfig.pages.gallery) {
+						files.push(
+							"gallery/encrypted-test/urls.txt",
+							"gallery/firefly-2026/urls.txt",
+							"gallery/firefly-2026/1.avif",
+							"gallery/firefly-2026/cover.avif",
+						);
+					}
+					if (
+						!musicPlayerConfig.showInNavbar &&
+						!musicPlayerConfig.showInSidebar
+					) {
+						files.push(
+							"assets/music/cover/109951169585655912.webp",
+							"assets/music/使一颗心免于哀伤-哼唱.mp3",
+						);
+					}
+					if (
+						!siteConfig.pages.booknav &&
+						siteConfig.favicon.length === 1 &&
+						siteConfig.favicon[0].src === "/favicon/meteor.svg"
+					) {
+						for (const name of ["favicon-light", "favicon-dark", "firefly"]) {
+							for (const size of [32, 128, 180, 192]) {
+								files.push(`favicon/${name}-${size}.png`);
+							}
+						}
+					}
+					for (const file of files) {
+						await rm(new URL(file, dir), { force: true });
 					}
 				},
 			},

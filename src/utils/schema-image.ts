@@ -9,7 +9,16 @@ import { url } from "./url-utils";
 // 本模块只被服务端 .astro 组件导入（构建期），不要被客户端 .svelte 引用，
 // 否则会把 import.meta.glob（Vite 构建期特性）连带进客户端 bundle。
 const projectImages = import.meta.glob<ImageMetadata>(
-	"/src/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
+	[
+		"/src/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
+		// 排除原版头像、壁纸、标志和示例文章配图，避免 Vite 将它们复制到 _astro。
+		"!/src/assets/images/{avatar.avif,logo/firefly-{light,dark}.png}",
+		"!/src/assets/images/{DesktopWallpaper/d,MobileWallpaper/m}[1-6].avif",
+		"!/src/content/posts/guide/cover.avif",
+		"!/src/content/posts/images/{1,docusaurus,firefly[1-3],github,obsidian,vitepress}.avif",
+		"!/src/content/posts/images/{both-grid,both-list,left-grid3,left-list,masonry,right-grid2}.avif",
+		"!/src/content/projects/images/firefly.avif",
+	],
 	{ import: "default" },
 );
 
@@ -19,10 +28,7 @@ export async function loadLocalImage(
 	basePath: string,
 ): Promise<ImageMetadata | null> {
 	const rel = src.replace(/^\.\//, "");
-	const full = path
-		.normalize(path.join(basePath || "", rel))
-		.replace(/\\/g, "/");
-	const key = `/src/${full}`;
+	const key = path.join("/src", basePath || "", rel).replace(/\\/g, "/");
 	const loader = projectImages[key];
 	if (!loader) {
 		console.error(
