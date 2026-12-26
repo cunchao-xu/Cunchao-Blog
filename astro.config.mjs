@@ -70,7 +70,8 @@ const adapter = process.env.CF_WORKERS
 
 // https://astro.build/config
 export default defineConfig({
-	site: siteConfig.site_url,
+	// Astro 加载配置时还不能依赖页面里的 import.meta.env。
+	site: process.env.PUBLIC_SITE_URL || siteConfig.site_url,
 
 	base: "/",
 	trailingSlash: "always",

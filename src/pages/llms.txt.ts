@@ -3,7 +3,7 @@ import { i18n } from "@i18n/translation";
 import { getSortedPosts } from "@utils/content-utils";
 import { url } from "@utils/url-utils";
 import type { APIRoute } from "astro";
-import { siteConfig } from "@/config";
+import { friendsPageConfig, siteConfig } from "@/config";
 
 export const prerender = true;
 
@@ -106,9 +106,11 @@ export const GET: APIRoute = async ({ site }) => {
 		"## Key Pages",
 	];
 	for (const pageEntry of enabledPages) {
-		const label = i18n(pageEntry.labelKey);
+		const friends = pageEntry.pageKey === "friends" ? friendsPageConfig : null;
+		const label = friends?.title || i18n(pageEntry.labelKey);
 		const link = abs(pageEntry.path);
-		const desc = pageEntry.descKey ? i18n(pageEntry.descKey) : "";
+		const desc =
+			friends?.description || (pageEntry.descKey ? i18n(pageEntry.descKey) : "");
 		lines.push(
 			desc ? `- [${label}](${link}): ${desc}` : `- [${label}](${link})`,
 		);
