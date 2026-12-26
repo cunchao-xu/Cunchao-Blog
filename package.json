@@ -7,22 +7,22 @@
   },
   "packageManager": "pnpm@12.23.0",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "check": "astro check",
-    "build": "npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-lqips.ts && npx tsx scripts/generate-vndb-covers.ts && astro build --force && npx tsx scripts/prune-pio-assets.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
-    "preview": "astro preview",
-    "astro": "astro",
-    "type-check": "tsc --noEmit --isolatedDeclarations",
-    "new-dynamic": "tsx scripts/new-dynamic.js",
-    "new-d": "tsx scripts/new-dynamic.js",
-    "new-post": "node scripts/new-post.js",
-    "format": "biome format --write ./src ./scripts",
-    "lint": "biome check --write ./src ./scripts",
-    "preinstall": "npx only-allow pnpm",
-    "lqips": "npx tsx scripts/generate-lqips.ts",
-    "github-cards": "npx tsx scripts/generate-github-card-data.ts",
-    "test:code-groups": "playwright test"
+    "dev": "node scripts/run-tool.mjs astro dev --host 127.0.0.1 --port 4323",
+    "start": "pnpm run dev",
+    "check": "node scripts/run-tool.mjs astro check",
+    "build": "node scripts/run-tool.mjs build",
+    "preview": "node scripts/run-tool.mjs astro preview",
+    "astro": "node scripts/run-tool.mjs astro",
+    "type-check": "node scripts/run-tool.mjs tsc --noEmit --isolatedDeclarations",
+    "new-dynamic": "node scripts/run-tool.mjs tsx scripts/new-dynamic.js",
+    "new-d": "pnpm run new-dynamic",
+    "new-post": "node scripts/run-tool.mjs node scripts/new-post.js",
+    "format": "node scripts/run-tool.mjs biome format --write ./src ./scripts",
+    "lint": "node scripts/run-tool.mjs biome check --write ./src ./scripts",
+    "preinstall": "node scripts/run-tool.mjs check-pnpm",
+    "lqips": "node scripts/run-tool.mjs tsx scripts/generate-lqips.ts",
+    "github-cards": "node scripts/run-tool.mjs tsx scripts/generate-github-card-data.ts",
+    "test:code-groups": "node scripts/run-tool.mjs playwright test"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -110,5 +110,8 @@
     "postcss-nesting": "^14.0.3",
     "rehype-callouts": "^2.2.0",
     "subset-font": "^2.9.0"
+  },
+  "volta": {
+    "node": "24.24.0"
   }
 }
