@@ -6,8 +6,8 @@
 # 流萤 / Firefly 
 > 一款清新美观的 Astro 静态博客主题模板
 > 
-> ![Node.js >= 22](https://img.shields.io/badge/node.js-%3E%3D22-brightgreen) 
-![pnpm >= 11](https://img.shields.io/badge/pnpm-%3E%3D9-blue)
+> ![Node.js 24.24.0](https://img.shields.io/badge/node.js-24.24.0-brightgreen)
+![pnpm 12.23.0](https://img.shields.io/badge/pnpm-12.23.0-blue)
 ![Astro](https://img.shields.io/badge/Astro-7-orange)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-blue)
 >
@@ -96,40 +96,21 @@
 
 ### 环境要求
 
-- Node.js ≥ 22
-- pnpm ≥ 11
+本分支使用 [Volta](https://volta.sh/) 管理 Node.js 24.24.0，使用 pnpm 12.23.0 管理依赖。版本由 [package.json](./package.json) 指定。CI 如未使用 Volta，请提供对应版本的 Node.js 和 pnpm。
 
-### 本地开发部署
+### 本地开发
 
-1. **克隆仓库：**
-   ```bash
-   git clone https://github.com/Cuteleaf/Firefly.git
-   cd Firefly
-   ```
-   
-   **先 [Fork](https://github.com/CuteLeaf/Firefly/fork) 到自己仓库再克隆（推荐），记得先点 Star 再 Fork 哦！**
+在当前仓库根目录打开终端。已安装依赖时，日常开发只需运行 `pnpm dev`。首次准备环境或锁文件更新时，先确认已安装 Volta 和 pnpm，再执行以下命令。
 
-   ```bash
-   git clone https://github.com/you-github-name/Firefly.git
-   cd Firefly
-   ```
-3. **安装依赖：**
-   ```bash
-   # 如果没有安装 pnpm，先安装
-   npm install -g pnpm
-   
-   # 安装项目依赖
-   pnpm install
-   ```
+```bash
+volta fetch node@24.24.0
+volta run --node 24.24.0 pnpm install --frozen-lockfile
+pnpm dev
+```
 
-4. **配置博客：**
-   - 编辑 `src/config/` 目录下的配置文件自定义博客设置
+打开 [本地开发站](http://127.0.0.1:4323/)，保存源码后页面会自动刷新。按 Ctrl+C 退出。运行 `pnpm check`、`pnpm type-check` 和 `pnpm build` 检查并生成 `dist`。使用 `pnpm preview` 预览构建结果，默认端口为 4321。
 
-5. **启动开发服务器：**
-   ```bash
-   pnpm dev
-   ```
-   博客将在 `http://localhost:4321` 可用
+网站脚本通过 `volta which node` 获取当前项目的 Node.js，避免全局 pnpm 安装时绑定的旧版本影响开发和构建。改站点配置请编辑 `src/config/`，个人文章放在 `src/content/notes/`，软件介绍放在 `src/content/software/`。
 
 ### 平台托管部署
 - **参考[官方指南](https://docs.astro.build/zh-cn/guides/deploy/)将博客部署至 Vercel, Netlify, Cloudflare Pages, EdgeOne Pages 等。**
@@ -143,7 +124,7 @@
 
    构建命令： `pnpm run build`
 
-   安装命令： `pnpm install`
+   安装命令： `pnpm install --frozen-lockfile`
 
    [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/CuteLeaf/Firefly&project-name=Firefly&repository-name=Firefly)
    [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/CuteLeaf/Firefly)
@@ -254,8 +235,8 @@ location: China # 位置
 
 | Command                    | Action                                 |
 | :------------------------- | :------------------------------------- |
-| `pnpm install`             | 安装依赖                               |
-| `pnpm dev`                 | 在 `localhost:4321` 启动本地开发服务器 |
+| `pnpm install --frozen-lockfile`             | 安装依赖                               |
+| `pnpm dev`                 | 在 `127.0.0.1:4323` 启动本地开发服务器 |
 | `pnpm build`               | 构建网站至 `./dist/`                   |
 | `pnpm preview`             | 本地预览已构建的网站                   |
 | `pnpm check`               | 检查代码中的错误                       |

@@ -6,8 +6,8 @@
 # Firefly
 > A Fresh and Beautiful Astro Static Blog Theme Template
 > 
-> ![Node.js >= 22](https://img.shields.io/badge/node.js-%3E%3D22-brightgreen) 
-![pnpm >= 11](https://img.shields.io/badge/pnpm-%3E%3D9-blue)
+> ![Node.js 24.24.0](https://img.shields.io/badge/node.js-24.24.0-brightgreen)
+![pnpm 12.23.0](https://img.shields.io/badge/pnpm-12.23.0-blue)
 ![Astro](https://img.shields.io/badge/Astro-7-orange)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-blue)
 >
@@ -96,40 +96,21 @@ If you have useful features and optimizations, please submit a [Pull Request](ht
 
 ### Requirements
 
-- Node.js ≥ 22
-- pnpm ≥ 11
+This branch uses [Volta](https://volta.sh/) for Node.js 24.24.0 and pnpm 12.23.0 for dependencies. See [package.json](./package.json) for the pinned versions. CI runners without Volta should provide these versions directly.
 
-### Local Development
+### Local development
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Cuteleaf/Firefly.git
-   cd Firefly
-   ```
-   
-   **First [Fork](https://github.com/CuteLeaf/Firefly/fork) to your own repository then clone (recommended). Don't forget to Star before Fork!**
+Run `pnpm dev` from the repository root for everyday development. For initial setup or a lockfile change, ensure Volta and pnpm are available and run the following commands.
 
-   ```bash
-   git clone https://github.com/you-github-name/Firefly.git
-   cd Firefly
-   ```
-3. **Install dependencies:**
-   ```bash
-   # Install pnpm if not installed
-   npm install -g pnpm
-   
-   # Install project dependencies
-   pnpm install
-   ```
+```bash
+volta fetch node@24.24.0
+volta run --node 24.24.0 pnpm install --frozen-lockfile
+pnpm dev
+```
 
-4. **Configure blog:**
-   - Edit configuration files in `src/config/` directory to customize blog settings
+Open the [local development site](http://127.0.0.1:4323/). Saving changes triggers a refresh. Stop the server with Ctrl+C. Run `pnpm check`, `pnpm type-check`, and `pnpm build` to validate and build the site into `dist`. Run `pnpm preview` to preview the build on port 4321 by default.
 
-5. **Start development server:**
-   ```bash
-   pnpm dev
-   ```
-   Blog will be available at `http://localhost:4321`
+Project scripts use `volta which node` to select the project runtime when a globally installed pnpm uses an older Node.js. Edit `src/config/` for site settings, `src/content/notes/` for posts and `src/content/software/` for software entries.
 
 ### Platform Hosting Deployment
 - **Refer to the [official guide](https://docs.astro.build/en/guides/deploy/) to deploy your blog to Vercel, Netlify, Cloudflare Pages, EdgeOne Pages, etc.**
@@ -143,7 +124,7 @@ If you have useful features and optimizations, please submit a [Pull Request](ht
 
    Build Command: `pnpm run build`
 
-   Install Command: `pnpm install`
+   Install Command: `pnpm install --frozen-lockfile`
 
    [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/CuteLeaf/Firefly&project-name=Firefly&repository-name=Firefly)
    [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/CuteLeaf/Firefly)
@@ -255,8 +236,8 @@ All commands need to be executed in the project root directory:
 
 | Command                    | Action                                              |
 |:---------------------------|:----------------------------------------------------|
-| `pnpm install`             | Install dependencies                                |
-| `pnpm dev`                 | Start local development server at `localhost:4321`  |
+| `pnpm install --frozen-lockfile`             | Install dependencies                                |
+| `pnpm dev`                 | Start local development server at `127.0.0.1:4323`  |
 | `pnpm build`               | Build site to `./dist/`                             |
 | `pnpm preview`             | Preview built site locally                          |
 | `pnpm check`               | Check for errors in code                            |
